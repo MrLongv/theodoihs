@@ -1,1 +1,183 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HoSoTrack – Theo dõi hồ sơ nội bộ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--text:#152033;--muted:#64748b;--line:#e5e7eb;
+  --primary:#2563eb;--primary2:#1d4ed8;--danger:#dc2626;--warning:#f59e0b;--success:#16a34a;--info:#0891b2;
+  --sidebar:#0f172a;--sidebar2:#111c35;--shadow:0 20px 60px rgba(15,23,42,.12);--radius:18px;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font-family:inherit} .hidden{display:none!important}.small{font-size:12px}.muted{color:var(--muted)}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.text-right{text-align:right}
+.login-page{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top left,#dbeafe 0,#f8fafc 40%,#eff6ff 100%)}
+.login-card{width:min(440px,100%);background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:var(--shadow);padding:34px}
+.brand{text-align:center;margin-bottom:26px}.brand-icon{width:70px;height:70px;margin:auto;border-radius:22px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;color:white;font-size:30px;box-shadow:0 15px 35px rgba(37,99,235,.32)}
+.brand h1{margin:14px 0 6px;font-size:30px}.brand span{color:var(--primary)}.brand p{margin:0;color:var(--muted)}
+.form-group{margin-bottom:16px}.form-label{display:block;font-weight:700;font-size:13px;margin-bottom:8px}.input{width:100%;border:1px solid var(--line);background:white;border-radius:14px;padding:12px 14px;font-size:14px;outline:none}.input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,99,235,.1)} textarea.input{resize:vertical;min-height:86px}
+.btn{border:0;border-radius:14px;padding:11px 15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:.15s}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn-primary{background:var(--primary);color:white}.btn-primary:hover{background:var(--primary2)}.btn-secondary{background:#e2e8f0;color:#0f172a}.btn-danger{background:var(--danger);color:#fff}.btn-outline{background:white;border:1px solid var(--line);color:var(--text)}.btn-full{width:100%}.btn-sm{padding:8px 11px;border-radius:11px;font-size:12px}.btn-xs{padding:6px 8px;border-radius:9px;font-size:11px}
+.alert{border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}.alert-danger{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.demo-box{margin-top:18px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:16px;padding:12px;color:#475569;font-size:13px;line-height:1.6}
+.app{display:flex;min-height:100vh}.sidebar{width:280px;background:linear-gradient(180deg,var(--sidebar),var(--sidebar2));color:white;position:fixed;top:0;bottom:0;left:0;z-index:50;display:flex;flex-direction:column}.side-brand{padding:22px 20px;display:flex;gap:12px;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}.side-logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;font-size:20px}.side-title{font-size:19px;font-weight:800}.side-sub{font-size:12px;color:#94a3b8;margin-top:2px}.user-card{margin:16px;padding:14px;border-radius:18px;background:rgba(255,255,255,.08);display:flex;gap:11px;align-items:center}.avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:white;font-weight:800}.user-name{font-weight:800}.user-role{font-size:12px;color:#cbd5e1;margin-top:2px}.nav{padding:6px 12px;overflow:auto}.nav-label{font-size:11px;color:#94a3b8;margin:18px 12px 8px;font-weight:800;letter-spacing:.08em}.nav-item{width:100%;border:0;background:transparent;color:#cbd5e1;border-radius:14px;padding:12px 13px;display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer;text-align:left}.nav-item:hover,.nav-item.active{background:rgba(255,255,255,.1);color:white}.nav-item i{width:20px}.side-footer{margin-top:auto;padding:16px}.logout{width:100%;background:rgba(239,68,68,.14);color:#fecaca;border:1px solid rgba(239,68,68,.25)}
+.main{margin-left:280px;width:calc(100% - 280px);min-height:100vh}.topbar{height:70px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 24px}.page-title{font-size:22px;font-weight:900}.top-actions{display:flex;gap:10px;align-items:center}.mobile-toggle{display:none}.content{padding:24px}.grid{display:grid;gap:18px}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 25px rgba(15,23,42,.05)}.card-pad{padding:18px}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:flex-start}.stat-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:white}.stat-num{font-size:30px;font-weight:900;margin:8px 0 2px}.stat-label{color:var(--muted);font-size:13px;font-weight:700}.bg-blue{background:var(--primary)}.bg-red{background:var(--danger)}.bg-amber{background:var(--warning)}.bg-green{background:var(--success)}.bg-cyan{background:var(--info)}.bg-purple{background:#7c3aed}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h2{margin:0;font-size:18px}.filters{display:grid;grid-template-columns:1.2fr repeat(5,minmax(130px,1fr));gap:10px;padding:14px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}.table th{font-size:12px;color:#475569;background:#f8fafc;text-transform:uppercase;letter-spacing:.04em}.table tr:hover td{background:#f8fafc}.doc-name{font-weight:800}.doc-sub{font-size:12px;color:var(--muted);margin-top:3px}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800}.b-active{background:#dbeafe;color:#1d4ed8}.b-renewed{background:#dcfce7;color:#166534}.b-done{background:#e0f2fe;color:#075985}.b-cancel{background:#fee2e2;color:#991b1b}.b-archive{background:#ede9fe;color:#5b21b6}.b-urgent{background:#fee2e2;color:#991b1b}.b-high{background:#ffedd5;color:#9a3412}.b-mid{background:#fef9c3;color:#854d0e}.b-low{background:#dcfce7;color:#166534}.b-overdue{background:#fee2e2;color:#991b1b}.b-soon{background:#fff7ed;color:#c2410c}.b-ok{background:#ecfdf5;color:#047857}.b-none{background:#f1f5f9;color:#64748b}.actions{display:flex;gap:6px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}.modal.show{display:flex}.modal-box{width:min(900px,100%);max-height:92vh;overflow:auto;background:white;border-radius:24px;box-shadow:var(--shadow)}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modal-head h3{margin:0}.modal-body{padding:20px}.modal-foot{padding:16px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}.close{border:0;background:#f1f5f9;width:36px;height:36px;border-radius:12px;cursor:pointer}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.detail-item{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px}.detail-item label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin-bottom:5px}.detail-item div{font-weight:700}.timeline{border-left:3px solid #e2e8f0;margin-left:10px;padding-left:18px}.timeline-item{position:relative;margin:14px 0}.timeline-item:before{content:'';position:absolute;left:-27px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--primary);border:3px solid white;box-shadow:0 0 0 2px #bfdbfe}.empty{padding:36px;text-align:center;color:var(--muted)}.toast-wrap{position:fixed;right:18px;bottom:18px;display:grid;gap:10px;z-index:200}.toast{background:white;border:1px solid var(--line);border-radius:15px;padding:12px 14px;box-shadow:0 12px 35px rgba(15,23,42,.16);font-weight:700;display:flex;gap:8px;align-items:center}.toast.success i{color:var(--success)}.toast.error i{color:var(--danger)}.toast.warning i{color:var(--warning)}
+@media(max-width:1100px){.grid-4{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.main{margin-left:0;width:100%}.mobile-toggle{display:inline-flex}.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40;display:none}.overlay.show{display:block}}
+@media(max-width:700px){.content{padding:14px}.grid-4,.grid-3,.grid-2,.form-grid,.detail-grid,.filters{grid-template-columns:1fr}.topbar{padding:0 12px}.page-title{font-size:18px}.login-card{padding:24px}.table th,.table td{padding:11px}}
+</style>
+</head>
+<body>
+<div id="loginPage" class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-folder-tree"></i></div>
+      <h1>HoSo<span>Track</span></h1>
+      <p>Theo dõi hồ sơ, hợp đồng & đáo hạn nội bộ</p>
+    </div>
+    <div id="loginError" class="alert alert-danger hidden"></div>
+    <form id="loginForm">
+      <div class="form-group"><label class="form-label">Tài khoản</label><input id="loginUser" class="input" autocomplete="username" placeholder="admin" required></div>
+      <div class="form-group"><label class="form-label">Mật khẩu</label><input id="loginPass" type="password" class="input" autocomplete="current-password" placeholder="admin123" required></div>
+      <button class="btn btn-primary btn-full" type="submit"><i class="fa-solid fa-right-to-bracket"></i>Đăng nhập</button>
+    </form>
+    <div class="demo-box">
+      <b>Tài khoản demo:</b><br>
+      Admin: <span class="mono">admin / admin123</span><br>
+      Nhân sự: <span class="mono">nhansu / 123456</span><br>
+      Kế toán: <span class="mono">ketoan / 123456</span><br>
+      XN1: <span class="mono">xn1 / 123456</span>
+    </div>
+  </div>
+</div>
+
+<div id="appPage" class="app hidden">
+  <div id="overlay" class="overlay"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="side-brand"><div class="side-logo"><i class="fa-solid fa-folder-tree"></i></div><div><div class="side-title">HoSoTrack</div><div class="side-sub">Document Control</div></div></div>
+    <div class="user-card"><div id="userAvatar" class="avatar bg-blue">?</div><div><div id="userName" class="user-name">...</div><div id="userRole" class="user-role">...</div></div></div>
+    <nav class="nav">
+      <div class="nav-label">TỔNG QUAN</div>
+      <button class="nav-item active" data-page="dashboard"><i class="fa-solid fa-chart-line"></i>Dashboard</button>
+      <div class="nav-label">HỒ SƠ</div>
+      <button class="nav-item" data-page="documents"><i class="fa-solid fa-folder-open"></i>Danh sách hồ sơ</button>
+      <button class="nav-item" data-page="new"><i class="fa-solid fa-plus"></i>Tạo hồ sơ mới</button>
+      <button class="nav-item" data-page="reminders"><i class="fa-solid fa-bell"></i>Sắp đến hạn</button>
+      <div class="nav-label">BÁO CÁO</div>
+      <button class="nav-item" data-page="reports"><i class="fa-solid fa-file-export"></i>Báo cáo & Xuất CSV</button>
+      <div class="nav-label admin-only">QUẢN TRỊ</div>
+      <button class="nav-item admin-only" data-page="users"><i class="fa-solid fa-users-gear"></i>Quản lý tài khoản</button>
+    </nav>
+    <div class="side-footer"><button id="logoutBtn" class="btn logout"><i class="fa-solid fa-arrow-right-from-bracket"></i>Đăng xuất</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-actions"><button id="mobileToggle" class="btn btn-outline btn-sm mobile-toggle"><i class="fa-solid fa-bars"></i></button><div id="pageTitle" class="page-title">Dashboard</div></div>
+      <div class="top-actions"><button class="btn btn-outline btn-sm" onclick="App.resetDemo()"><i class="fa-solid fa-rotate"></i>Reset demo</button><button class="btn btn-primary btn-sm" onclick="App.openDocForm()"><i class="fa-solid fa-plus"></i>Hồ sơ</button></div>
+    </header>
+    <section id="content" class="content"></section>
+  </main>
+</div>
+
+<div id="docModal" class="modal"><div class="modal-box">
+  <div class="modal-head"><h3 id="docModalTitle">Tạo hồ sơ</h3><button class="close" onclick="App.closeModal('docModal')">×</button></div>
+  <form id="docForm"><div class="modal-body"><div class="form-grid">
+    <input type="hidden" id="docId">
+    <div class="form-group full"><label class="form-label">Tên hồ sơ / hợp đồng *</label><input id="docName" class="input" required placeholder="VD: Hợp đồng dịch vụ bảo vệ năm 2026"></div>
+    <div class="form-group"><label class="form-label">Loại hồ sơ *</label><select id="docType" class="input" required></select></div>
+    <div class="form-group"><label class="form-label">Phòng ban *</label><select id="docDept" class="input" required></select></div>
+    <div class="form-group"><label class="form-label">Số hiệu / số hợp đồng</label><input id="docCode" class="input" placeholder="VD: HD-2026-001"></div>
+    <div class="form-group"><label class="form-label">Mức độ</label><select id="docPriority" class="input"></select></div>
+    <div class="form-group"><label class="form-label">Ngày bắt đầu/ký</label><input id="docStart" type="date" class="input"></div>
+    <div class="form-group"><label class="form-label">Ngày hết hạn/đáo hạn</label><input id="docDue" type="date" class="input"></div>
+    <div class="form-group"><label class="form-label">Nhắc trước hạn</label><select id="docRemind" class="input"><option value="7">7 ngày</option><option value="15">15 ngày</option><option value="30" selected>30 ngày</option><option value="60">60 ngày</option><option value="90">90 ngày</option></select></div>
+    <div class="form-group"><label class="form-label">Trạng thái</label><select id="docStatus" class="input"></select></div>
+    <div class="form-group"><label class="form-label">Người phụ trách</label><input id="docOwner" class="input" placeholder="Tên người phụ trách"></div>
+    <div class="form-group full"><label class="form-label">Ghi chú</label><textarea id="docNotes" class="input" placeholder="Nội dung cần theo dõi, hướng xử lý, vị trí lưu hồ sơ giấy..."></textarea></div>
+  </div></div><div class="modal-foot"><button type="button" class="btn btn-secondary" onclick="App.closeModal('docModal')">Hủy</button><button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i>Lưu hồ sơ</button></div></form>
+</div></div>
+
+<div id="detailModal" class="modal"><div class="modal-box"><div class="modal-head"><h3>Chi tiết hồ sơ</h3><button class="close" onclick="App.closeModal('detailModal')">×</button></div><div id="detailBody" class="modal-body"></div><div class="modal-foot"><button class="btn btn-secondary" onclick="App.closeModal('detailModal')">Đóng</button></div></div></div>
+<div id="toastWrap" class="toast-wrap"></div>
+
+<script>
+const CONFIG={
+  departments:{hcqt:'Phòng Hành chính Quản trị',nhansu:'Phòng Nhân sự',ketoan:'Phòng Kế toán',kehoach:'Phòng Kế hoạch',kythuat:'Phòng Kỹ thuật Công nghệ',khonpl:'Kho NPL',khotp:'Kho TP',codien:'Phòng Cơ điện',tocat:'Tổ Cắt',xn1:'Xưởng XN1',xn2:'Xưởng XN2',baove:'Bảo vệ',nha_an:'Nhà ăn'},
+  types:{contract:'Hợp đồng',certificate:'Chứng nhận / Giấy phép',document:'Hồ sơ giấy',maintenance:'Bảo trì / Kiểm định',other:'Khác'},
+  statuses:{active:'Đang theo dõi',renewed:'Đã gia hạn',done:'Đã hoàn tất',cancelled:'Không gia hạn / Hủy',archived:'Lưu trữ'},
+  priorities:{urgent:'Khẩn cấp',high:'Cao',medium:'Bình thường',low:'Thấp'}
+};
+const Store={
+  key:'HoSoTrack_v1',
+  blank(){return{users:[],docs:[],audit:[]}},
+  load(){try{return JSON.parse(localStorage.getItem(this.key))||this.seed()}catch(e){return this.seed()}},
+  save(db){localStorage.setItem(this.key,JSON.stringify(db))},
+  seed(){const db=this.blank();db.users=[
+    {id:'u_admin',username:'admin',password:'admin123',name:'Quản trị viên',role:'admin',department:'hcqt',active:true},
+    {id:'u_ns',username:'nhansu',password:'123456',name:'Phòng Nhân sự',role:'user',department:'nhansu',active:true},
+    {id:'u_kt',username:'ketoan',password:'123456',name:'Phòng Kế toán',role:'user',department:'ketoan',active:true},
+    {id:'u_xn1',username:'xn1',password:'123456',name:'Xưởng XN1',role:'user',department:'xn1',active:true}
+  ];
+  db.docs=[
+    {id:'HS-001',name:'Hợp đồng lao động nhóm công nhân XN1',type:'contract',code:'HDLD-XN1-2026',department:'nhansu',priority:'high',startDate:'2026-01-01',dueDate:'2026-05-15',remindDays:30,status:'active',owner:'Phòng Nhân sự',notes:'Theo dõi gia hạn hợp đồng cho nhóm công nhân hết hạn trong tháng 05.',createdBy:'u_ns',createdAt:'2026-04-20T08:00:00.000Z',updatedAt:'2026-04-20T08:00:00.000Z'},
+    {id:'HS-002',name:'Hợp đồng bảo trì máy nén khí',type:'maintenance',code:'BT-CK-2026-02',department:'codien',priority:'medium',startDate:'2026-02-01',dueDate:'2026-05-30',remindDays:15,status:'active',owner:'Cơ điện',notes:'Cần kiểm tra điều khoản trước khi gia hạn.',createdBy:'u_admin',createdAt:'2026-04-21T08:00:00.000Z',updatedAt:'2026-04-21T08:00:00.000Z'},
+    {id:'HS-003',name:'Giấy chứng nhận PCCC kho thành phẩm',type:'certificate',code:'PCCC-KTP-2026',department:'khotp',priority:'urgent',startDate:'2025-05-01',dueDate:'2026-04-25',remindDays:60,status:'active',owner:'Kho TP',notes:'Đã quá hạn, cần xử lý gấp.',createdBy:'u_admin',createdAt:'2026-04-10T08:00:00.000Z',updatedAt:'2026-04-10T08:00:00.000Z'}
+  ];db.audit=[{id:this.id('A'),ts:new Date().toISOString(),user:'system',action:'Khởi tạo dữ liệu demo'}];this.save(db);return db},
+  id(prefix){return prefix+'-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase()},
+  nextDocId(db){let max=0;db.docs.forEach(d=>{const n=parseInt(String(d.id).replace('HS-',''))||0;if(n>max)max=n});return 'HS-'+String(max+1).padStart(3,'0')},
+  reset(){localStorage.removeItem(this.key);sessionStorage.removeItem('HoSoTrack_user')}
+};
+const U={
+  e:s=>String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m])),
+  fmtDate:s=>s?new Date(s+'T00:00:00').toLocaleDateString('vi-VN'):'—',
+  fmtDateTime:s=>s?new Date(s).toLocaleString('vi-VN'):'—',
+  daysLeft(due){if(!due)return null;const today=new Date();today.setHours(0,0,0,0);const d=new Date(due+'T00:00:00');return Math.ceil((d-today)/86400000)},
+  dueInfo(doc){if(['done','cancelled','archived','renewed'].includes(doc.status))return{kind:'none',label:'Không cảnh báo',cls:'b-none'};const days=this.daysLeft(doc.dueDate);if(days===null)return{kind:'none',label:'Không có hạn',cls:'b-none'};if(days<0)return{kind:'overdue',label:`Quá hạn ${Math.abs(days)} ngày`,cls:'b-overdue'};if(days===0)return{kind:'soon',label:'Hôm nay hết hạn',cls:'b-soon'};if(days<=Number(doc.remindDays||30))return{kind:'soon',label:`Còn ${days} ngày`,cls:'b-soon'};return{kind:'ok',label:`Còn ${days} ngày`,cls:'b-ok'}},
+  toast(msg,type='success'){const el=document.createElement('div');el.className='toast '+type;el.innerHTML=`<i class="fa-solid ${type==='error'?'fa-circle-xmark':type==='warning'?'fa-triangle-exclamation':'fa-circle-check'}"></i><span>${this.e(msg)}</span>`;toastWrap.appendChild(el);setTimeout(()=>el.remove(),3200)},
+  csv(rows,filename){if(!rows.length){this.toast('Không có dữ liệu để xuất','warning');return}const headers=Object.keys(rows[0]);const lines=[headers.join(','),...rows.map(r=>headers.map(h=>`"${String(r[h]??'').replace(/"/g,'""')}"`).join(','))];const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();URL.revokeObjectURL(a.href)}
+};
+const App={
+  db:null,user:null,page:'dashboard',filter:{q:'',department:'',type:'',status:'',due:''},
+  init(){this.db=Store.load();this.user=JSON.parse(sessionStorage.getItem('HoSoTrack_user')||'null');this.fillSelects();this.bind();this.user?this.showApp():this.showLogin()},
+  bind(){loginForm.onsubmit=e=>{e.preventDefault();this.login()};logoutBtn.onclick=()=>this.logout();mobileToggle.onclick=()=>this.toggleSide(true);overlay.onclick=()=>this.toggleSide(false);docForm.onsubmit=e=>{e.preventDefault();this.saveDoc()};document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>this.go(b.dataset.page))},
+  login(){const u=loginUser.value.trim().toLowerCase(),p=loginPass.value;const user=this.db.users.find(x=>x.username===u&&x.password===p&&x.active);if(!user){loginError.textContent='Sai tài khoản hoặc mật khẩu';loginError.classList.remove('hidden');return}this.user={id:user.id,username:user.username,name:user.name,role:user.role,department:user.department};sessionStorage.setItem('HoSoTrack_user',JSON.stringify(this.user));this.audit('Đăng nhập');this.showApp()},
+  logout(){this.audit('Đăng xuất');sessionStorage.removeItem('HoSoTrack_user');location.reload()},
+  showLogin(){loginPage.classList.remove('hidden');appPage.classList.add('hidden')},
+  showApp(){loginPage.classList.add('hidden');appPage.classList.remove('hidden');userName.textContent=this.user.name;userRole.textContent=(this.user.role==='admin'?'Admin':'User')+' · '+CONFIG.departments[this.user.department];userAvatar.textContent=this.user.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();document.querySelectorAll('.admin-only').forEach(e=>e.style.display=this.isAdmin()?'':'none');this.go('dashboard')},
+  isAdmin(){return this.user?.role==='admin'},
+  canAccess(doc){return this.isAdmin()||doc.department===this.user.department||doc.createdBy===this.user.id},
+  docs(){return this.db.docs.filter(d=>this.canAccess(d))},
+  toggleSide(open){sidebar.classList.toggle('open',open);overlay.classList.toggle('show',open)},
+  go(page){this.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));this.toggleSide(false);const title={dashboard:'Dashboard',documents:'Danh sách hồ sơ',new:'Tạo hồ sơ mới',reminders:'Sắp đến hạn',reports:'Báo cáo & Xuất CSV',users:'Quản lý tài khoản'}[page]||'Dashboard';pageTitle.textContent=title;if(page==='new'){this.openDocForm();this.page='documents';return}this.render()},
+  fillSelects(){const opt=o=>Object.entries(o).map(([v,l])=>`<option value="${v}">${U.e(l)}</option>`).join('');docType.innerHTML=opt(CONFIG.types);docDept.innerHTML=Object.entries(CONFIG.departments).map(([v,l])=>`<option value="${v}">${U.e(l)}</option>`).join('');docPriority.innerHTML=Object.entries(CONFIG.priorities).map(([v,l])=>`<option value="${v}">${U.e(l)}</option>`).join('');docStatus.innerHTML=Object.entries(CONFIG.statuses).map(([v,l])=>`<option value="${v}">${U.e(l)}</option>`).join('')},
+  render(){if(this.page==='dashboard')return this.renderDashboard();if(this.page==='documents')return this.renderDocuments();if(this.page==='reminders')return this.renderReminders();if(this.page==='reports')return this.renderReports();if(this.page==='users')return this.renderUsers()},
+  stats(){const docs=this.docs();const active=docs.filter(d=>d.status==='active');return{total:docs.length,active:active.length,soon:active.filter(d=>U.dueInfo(d).kind==='soon').length,overdue:active.filter(d=>U.dueInfo(d).kind==='overdue').length,archived:docs.filter(d=>d.status==='archived').length}},
+  renderDashboard(){const s=this.stats();content.innerHTML=`<div class="grid grid-4"><div class="card stat"><div class="stat-top"><div><div class="stat-label">Tổng hồ sơ</div><div class="stat-num">${s.total}</div></div><div class="stat-icon bg-blue"><i class="fa-solid fa-folder-open"></i></div></div></div><div class="card stat"><div class="stat-top"><div><div class="stat-label">Đang theo dõi</div><div class="stat-num">${s.active}</div></div><div class="stat-icon bg-cyan"><i class="fa-solid fa-eye"></i></div></div></div><div class="card stat"><div class="stat-top"><div><div class="stat-label">Sắp đến hạn</div><div class="stat-num">${s.soon}</div></div><div class="stat-icon bg-amber"><i class="fa-solid fa-bell"></i></div></div></div><div class="card stat"><div class="stat-top"><div><div class="stat-label">Quá hạn</div><div class="stat-num">${s.overdue}</div></div><div class="stat-icon bg-red"><i class="fa-solid fa-triangle-exclamation"></i></div></div></div></div><div class="grid grid-2" style="margin-top:18px"><div class="card card-pad"><div class="section-head"><h2>Hồ sơ cần chú ý</h2><button class="btn btn-outline btn-sm" onclick="App.go('reminders')">Xem tất cả</button></div>${this.table(this.docs().filter(d=>['soon','overdue'].includes(U.dueInfo(d).kind)).slice(0,8),true)}</div><div class="card card-pad"><div class="section-head"><h2>Theo phòng ban</h2></div>${this.deptSummary()}</div></div>`},
+  deptSummary(){const rows={};this.docs().forEach(d=>{rows[d.department]=(rows[d.department]||0)+1});return `<table class="table"><tbody>${Object.entries(rows).map(([k,v])=>`<tr><td>${U.e(CONFIG.departments[k]||k)}</td><td class="text-right"><b>${v}</b></td></tr>`).join('')||'<tr><td>Chưa có dữ liệu</td></tr>'}</tbody></table>`},
+  renderDocuments(){content.innerHTML=`<div class="card filters"><input id="fQ" class="input" placeholder="Tìm tên, mã, ghi chú..." value="${U.e(this.filter.q)}"><select id="fDept" class="input"><option value="">Tất cả phòng ban</option>${Object.entries(CONFIG.departments).map(([v,l])=>`<option value="${v}" ${this.filter.department===v?'selected':''}>${U.e(l)}</option>`).join('')}</select><select id="fType" class="input"><option value="">Tất cả loại</option>${Object.entries(CONFIG.types).map(([v,l])=>`<option value="${v}" ${this.filter.type===v?'selected':''}>${U.e(l)}</option>`).join('')}</select><select id="fStatus" class="input"><option value="">Tất cả trạng thái</option>${Object.entries(CONFIG.statuses).map(([v,l])=>`<option value="${v}" ${this.filter.status===v?'selected':''}>${U.e(l)}</option>`).join('')}</select><select id="fDue" class="input"><option value="">Tất cả hạn</option><option value="soon" ${this.filter.due==='soon'?'selected':''}>Sắp đến hạn</option><option value="overdue" ${this.filter.due==='overdue'?'selected':''}>Quá hạn</option></select><button class="btn btn-primary" onclick="App.applyFilter()"><i class="fa-solid fa-filter"></i>Lọc</button></div><div class="card" style="margin-top:16px"><div class="card-pad section-head"><h2>Danh sách hồ sơ</h2><button class="btn btn-primary btn-sm" onclick="App.openDocForm()"><i class="fa-solid fa-plus"></i>Tạo hồ sơ</button></div>${this.table(this.filteredDocs())}</div>`},
+  renderReminders(){const rows=this.docs().filter(d=>['soon','overdue'].includes(U.dueInfo(d).kind)).sort((a,b)=>(U.daysLeft(a.dueDate)??9999)-(U.daysLeft(b.dueDate)??9999));content.innerHTML=`<div class="card card-pad"><div class="section-head"><h2><i class="fa-solid fa-bell"></i> Hồ sơ sắp đến hạn / quá hạn</h2></div>${this.table(rows)}</div>`},
+  renderReports(){const rows=this.filteredDocs();content.innerHTML=`<div class="grid grid-3"><div class="card stat"><div class="stat-label">Phạm vi báo cáo</div><div class="stat-num" style="font-size:20px">${this.isAdmin()?'Toàn công ty':CONFIG.departments[this.user.department]}</div></div><div class="card stat"><div class="stat-label">Số hồ sơ xuất</div><div class="stat-num">${rows.length}</div></div><div class="card stat"><button class="btn btn-primary btn-full" onclick="App.exportCSV()"><i class="fa-solid fa-file-csv"></i>Xuất CSV</button></div></div><div class="card" style="margin-top:16px">${this.table(rows)}</div>`},
+  renderUsers(){if(!this.isAdmin()){content.innerHTML='<div class="empty">Bạn không có quyền.</div>';return}content.innerHTML=`<div class="card card-pad"><div class="section-head"><h2>Quản lý tài khoản</h2><button class="btn btn-primary btn-sm" onclick="App.quickAddUser()"><i class="fa-solid fa-user-plus"></i>Thêm nhanh</button></div><table class="table"><thead><tr><th>Tên</th><th>User</th><th>Quyền</th><th>Phòng ban</th><th>Trạng thái</th></tr></thead><tbody>${this.db.users.map(u=>`<tr><td><b>${U.e(u.name)}</b></td><td class="mono">${U.e(u.username)}</td><td>${u.role==='admin'?'Admin':'User'}</td><td>${U.e(CONFIG.departments[u.department]||u.department)}</td><td>${u.active?'Đang dùng':'Khóa'}</td></tr>`).join('')}</tbody></table></div>`},
+  filteredDocs(){let rows=this.docs();const q=this.filter.q.toLowerCase();if(q)rows=rows.filter(d=>[d.id,d.name,d.code,d.notes,d.owner].some(x=>String(x||'').toLowerCase().includes(q)));if(this.filter.department)rows=rows.filter(d=>d.department===this.filter.department);if(this.filter.type)rows=rows.filter(d=>d.type===this.filter.type);if(this.filter.status)rows=rows.filter(d=>d.status===this.filter.status);if(this.filter.due)rows=rows.filter(d=>U.dueInfo(d).kind===this.filter.due);return rows.sort((a,b)=>(U.daysLeft(a.dueDate)??9999)-(U.daysLeft(b.dueDate)??9999))},
+  applyFilter(){this.filter={q:fQ.value,department:fDept.value,type:fType.value,status:fStatus.value,due:fDue.value};this.renderDocuments()},
+  table(rows,compact=false){if(!rows.length)return'<div class="empty"><i class="fa-regular fa-folder-open"></i><br>Không có hồ sơ</div>';return `<div class="table-wrap"><table class="table"><thead><tr><th>Mã</th><th>Tên hồ sơ</th><th>Loại</th><th>Phòng ban</th><th>Trạng thái</th><th>Hạn</th>${compact?'':'<th>Thao tác</th>'}</tr></thead><tbody>${rows.map(d=>{const due=U.dueInfo(d);return`<tr><td class="mono">${U.e(d.id)}</td><td><div class="doc-name">${U.e(d.name)}</div><div class="doc-sub">${U.e(d.code||'Không có số hiệu')} · Người phụ trách: ${U.e(d.owner||'—')}</div></td><td>${U.e(CONFIG.types[d.type]||d.type)}</td><td>${U.e(CONFIG.departments[d.department]||d.department)}</td><td><span class="badge ${this.statusCls(d.status)}">${U.e(CONFIG.statuses[d.status]||d.status)}</span></td><td><span class="badge ${due.cls}">${U.e(due.label)}</span><div class="doc-sub">${U.fmtDate(d.dueDate)}</div></td>${compact?'':`<td><div class="actions"><button class="btn btn-outline btn-xs" onclick="App.openDetail('${d.id}')"><i class="fa-solid fa-eye"></i></button><button class="btn btn-outline btn-xs" onclick="App.openDocForm('${d.id}')"><i class="fa-solid fa-pen"></i></button><button class="btn btn-danger btn-xs" onclick="App.deleteDoc('${d.id}')"><i class="fa-solid fa-trash"></i></button></div></td>`}</tr>`}).join('')}</tbody></table></div>`},
+  statusCls(s){return{active:'b-active',renewed:'b-renewed',done:'b-done',cancelled:'b-cancel',archived:'b-archive'}[s]||'b-active'},
+  priorityCls(p){return{urgent:'b-urgent',high:'b-high',medium:'b-mid',low:'b-low'}[p]||'b-mid'},
+  openDocForm(id=null){const d=id?this.db.docs.find(x=>x.id===id):null;docModalTitle.textContent=d?'Sửa hồ sơ '+d.id:'Tạo hồ sơ mới';docId.value=d?.id||'';docName.value=d?.name||'';docType.value=d?.type||'contract';docDept.value=d?.department||this.user.department;docDept.disabled=!this.isAdmin();docCode.value=d?.code||'';docPriority.value=d?.priority||'medium';docStart.value=d?.startDate||'';docDue.value=d?.dueDate||'';docRemind.value=d?.remindDays||30;docStatus.value=d?.status||'active';docOwner.value=d?.owner||this.user.name;docNotes.value=d?.notes||'';this.openModal('docModal')},
+  saveDoc(){const now=new Date().toISOString();let id=docId.value;const data={name:docName.value.trim(),type:docType.value,code:docCode.value.trim(),department:docDept.value,priority:docPriority.value,startDate:docStart.value,dueDate:docDue.value,remindDays:Number(docRemind.value),status:docStatus.value,owner:docOwner.value.trim(),notes:docNotes.value.trim(),updatedAt:now};if(!data.name){U.toast('Vui lòng nhập tên hồ sơ','warning');return}if(!this.isAdmin())data.department=this.user.department;if(id){const idx=this.db.docs.findIndex(d=>d.id===id);this.db.docs[idx]={...this.db.docs[idx],...data};this.audit('Cập nhật hồ sơ '+id)}else{id=Store.nextDocId(this.db);this.db.docs.push({id,...data,createdBy:this.user.id,createdAt:now});this.audit('Tạo hồ sơ '+id)}Store.save(this.db);this.closeModal('docModal');U.toast('Đã lưu hồ sơ');this.render()},
+  openDetail(id){const d=this.db.docs.find(x=>x.id===id);if(!d)return;const due=U.dueInfo(d);detailBody.innerHTML=`<div class="detail-grid"><div class="detail-item full"><label>Tên hồ sơ</label><div>${U.e(d.name)}</div></div><div class="detail-item"><label>Mã hồ sơ</label><div class="mono">${U.e(d.id)}</div></div><div class="detail-item"><label>Số hiệu</label><div>${U.e(d.code||'—')}</div></div><div class="detail-item"><label>Loại</label><div>${U.e(CONFIG.types[d.type])}</div></div><div class="detail-item"><label>Phòng ban</label><div>${U.e(CONFIG.departments[d.department])}</div></div><div class="detail-item"><label>Trạng thái</label><div><span class="badge ${this.statusCls(d.status)}">${U.e(CONFIG.statuses[d.status])}</span></div></div><div class="detail-item"><label>Mức độ</label><div><span class="badge ${this.priorityCls(d.priority)}">${U.e(CONFIG.priorities[d.priority])}</span></div></div><div class="detail-item"><label>Ngày bắt đầu</label><div>${U.fmtDate(d.startDate)}</div></div><div class="detail-item"><label>Ngày hết hạn</label><div>${U.fmtDate(d.dueDate)} · <span class="badge ${due.cls}">${U.e(due.label)}</span></div></div><div class="detail-item"><label>Nhắc trước</label><div>${d.remindDays||30} ngày</div></div><div class="detail-item"><label>Người phụ trách</label><div>${U.e(d.owner||'—')}</div></div><div class="detail-item full"><label>Ghi chú</label><div>${U.e(d.notes||'—')}</div></div></div><div style="margin-top:16px" class="timeline"><div class="timeline-item"><b>Tạo hồ sơ</b><br><span class="muted small">${U.fmtDateTime(d.createdAt)}</span></div><div class="timeline-item"><b>Cập nhật gần nhất</b><br><span class="muted small">${U.fmtDateTime(d.updatedAt)}</span></div></div>`;this.openModal('detailModal')},
+  deleteDoc(id){if(!confirm('Xóa hồ sơ '+id+'?'))return;this.db.docs=this.db.docs.filter(d=>d.id!==id);this.audit('Xóa hồ sơ '+id);Store.save(this.db);U.toast('Đã xóa hồ sơ');this.render()},
+  exportCSV(){const rows=this.filteredDocs().map(d=>({'Mã hồ sơ':d.id,'Tên hồ sơ':d.name,'Loại':CONFIG.types[d.type],'Số hiệu':d.code,'Phòng ban':CONFIG.departments[d.department],'Trạng thái':CONFIG.statuses[d.status],'Mức độ':CONFIG.priorities[d.priority],'Ngày bắt đầu':d.startDate,'Ngày hết hạn':d.dueDate,'Nhắc trước ngày':d.remindDays,'Tình trạng hạn':U.dueInfo(d).label,'Người phụ trách':d.owner,'Ghi chú':d.notes}));U.csv(rows,'HoSoTrack_BaoCao.csv');this.audit('Xuất CSV')},
+  quickAddUser(){const username=prompt('Tên đăng nhập mới?');if(!username)return;const name=prompt('Tên hiển thị?')||username;const department=prompt('Mã phòng ban (vd: nhansu, ketoan, xn1, hcqt)?','nhansu')||'nhansu';this.db.users.push({id:Store.id('U'),username,password:'123456',name,role:'user',department,active:true});Store.save(this.db);U.toast('Đã tạo user, mật khẩu mặc định 123456');this.renderUsers()},
+  audit(action){if(!this.db)return;this.db.audit.push({id:Store.id('A'),ts:new Date().toISOString(),user:this.user?.username||'system',action});Store.save(this.db)},
+  openModal(id){document.getElementById(id).classList.add('show')},closeModal(id){document.getElementById(id).classList.remove('show')},resetDemo(){if(confirm('Reset toàn bộ dữ liệu demo trên trình duyệt này?')){Store.reset();location.reload()}}
+};
+App.init();
+</script>
+</body>
+</html>
